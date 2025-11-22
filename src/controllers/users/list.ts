@@ -8,7 +8,20 @@ export const list = async (req: Request, res: Response, next: NextFunction) => {
   const userRepository = getRepository(User);
   try {
     const users = await userRepository.find({
-      select: ['id', 'username', 'name', 'email', 'role', 'language', 'created_at', 'updated_at'],
+      relations: ['car', 'orders_as_driver', 'orders_as_client'],
+      select: [
+        'id',
+        'username',
+        'name',
+        'email',
+        'role',
+        'language',
+        'created_at',
+        'updated_at',
+        'orders_as_client',
+        'orders_as_driver',
+        'car',
+      ],
     });
     res.customSuccess(200, 'List of users.', users);
   } catch (err) {

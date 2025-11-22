@@ -10,7 +10,20 @@ export const show = async (req: Request, res: Response, next: NextFunction) => {
   const userRepository = getRepository(User);
   try {
     const user = await userRepository.findOne(id, {
-      select: ['id', 'username', 'name', 'email', 'role', 'language', 'created_at', 'updated_at'],
+      relations: ['car', 'orders_as_driver', 'orders_as_client'],
+      select: [
+        'id',
+        'username',
+        'name',
+        'email',
+        'role',
+        'language',
+        'created_at',
+        'updated_at',
+        'orders_as_client',
+        'orders_as_driver',
+        'car',
+      ],
     });
 
     if (!user) {

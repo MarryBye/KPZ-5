@@ -1,5 +1,17 @@
 import bcrypt from 'bcryptjs';
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+  OneToOne,
+  OneToMany,
+  JoinColumn,
+} from 'typeorm';
+
+import { Car } from '../cars/Car';
+import { RideOrder } from '../ride_orders/RideOrder';
 
 import { Role, Language } from './types';
 
@@ -46,6 +58,16 @@ export class User {
   @Column()
   @UpdateDateColumn()
   updated_at: Date;
+
+  @OneToOne(() => Car, (car) => car.driver, { nullable: true, onDelete: 'CASCADE' })
+  @JoinColumn()
+  car: Car;
+
+  @OneToMany(() => RideOrder, (order) => order.driver, { onDelete: 'CASCADE' })
+  orders_as_driver: RideOrder[];
+
+  @OneToMany(() => RideOrder, (order) => order.client, { onDelete: 'CASCADE' })
+  orders_as_client: RideOrder[];
 
   setLanguage(language: Language) {
     this.language = language;
